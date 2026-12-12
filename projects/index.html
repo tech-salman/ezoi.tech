@@ -6,16 +6,42 @@
   <title>Projects | ezoi tech</title>
   <link rel="stylesheet" href="../luxury.css" />
   <style>
-    /* Additional custom styles to enhance the app list layout */
+    .projects-page {
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    .projects-page .hero {
+      place-items: start center;
+    }
+
+    .projects-page .glass-panel {
+      width: min(1100px, 92vw);
+      padding: clamp(2rem, 5vw, 4rem);
+      margin: 0 auto;
+    }
+
+    .project-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .project-column h2 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
     .app-list {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
-      margin-top: 2rem;
+      gap: 1rem;
+      margin-top: 1rem;
       width: 100%;
-      max-width: 450px;
     }
-    
+
     .app-card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -55,6 +81,68 @@
       cursor: pointer;
     }
 
+    .app-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .app-info {
+      text-align: left;
+    }
+
+    .app-info h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+      color: inherit;
+    }
+
+    .app-info p {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin: 0;
+    }
+
+    .project-action {
+      display: inline-block;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      border-radius: 999px;
+      padding: 10px 18px;
+      color: #f6faff;
+      background: linear-gradient(135deg, rgba(120, 184, 255, 0.34), rgba(17, 93, 241, 0.35));
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .project-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px -14px rgba(18, 115, 255, 0.8);
+      background: linear-gradient(135deg, rgba(140, 198, 255, 0.48), rgba(24, 106, 255, 0.56));
+    }
+
+    @media (max-width: 700px) {
+      .project-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .app-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .app-info {
+        text-align: center;
+      }
+    }
+
     /* Fixed Back Button on Bottom Right */
     .back-btn-container {
       position: fixed;
@@ -86,15 +174,7 @@
       transform: translateY(-2px);
     }
 
-    @media (max-width: 480px) {
-      .app-card {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-      }
-      .app-info {
-        text-align: center;
-      }
+    @media (max-width: 640px) {
       .back-btn-container {
         bottom: 1.25rem;
         right: 1.25rem;
@@ -102,58 +182,55 @@
     }
   </style>
 </head>
-<body class="theme">
+<body class="theme projects-page">
   <main class="hero">
     <div class="glass-panel">
       <p class="eyebrow">ezoi tech</p>
       <h1>Projects</h1>
-      <p class="subtitle">Explore and download our latest Android applications.</p>
+      <p class="subtitle">Download our apps or visit our project websites.</p>
       
-      <div class="app-list">
-        <!-- Focado App -->
-        <div class="app-card">
-          <div class="app-info">
-            <h3>Focado</h3>
-            <p>Stay focused and boost your productivity.</p>
-          </div>
-          <a href="https://github.com/tech-salman/ezoi.tech/releases/download/v1.0.0/Focado.apk" rel="noopener noreferrer">
-            <button type="button">Download</button>
-          </a>
-        </div>
+      <div class="project-columns">
+        <section class="project-column" aria-labelledby="download-projects-heading">
+          <h2 id="download-projects-heading">Downloadable Projects</h2>
+          <div class="app-list">
+            <div class="app-card">
+              <div class="app-info">
+                <h3>Focado</h3>
+                <p>Stay focused and boost your productivity.</p>
+              </div>
+              <a class="project-action" href="https://github.com/tech-salman/ezoi.tech/releases/download/v1.0.0/Focado.apk" rel="noopener noreferrer">Download</a>
+            </div>
 
-        <!-- Reapiroo App -->
-        <div class="app-card">
-          <div class="app-info">
-            <h3>Reapiroo</h3>
-            <p>Version 1.70.152 available now.</p>
-          </div>
-          <a href="https://github.com/tech-salman/Reapiroo-apk/releases/download/reapiroo/Reapiroo_latest.apk" rel="noopener noreferrer">
-            <button type="button">Download</button>
-          </a>
-        </div>
+            <div class="app-card">
+              <div class="app-info">
+                <h3>Reapiroo</h3>
+                <p>Version 1.70.152 available now.</p>
+              </div>
+              <a class="project-action" href="https://github.com/tech-salman/Reapiroo-apk/releases/download/reapiroo/Reapiroo_latest.apk" rel="noopener noreferrer">Download</a>
+            </div>
 
-        <!-- WPI - windows policy inspector portable App -->
-        <div class="app-card">
-          <div class="app-info">
-            <h3>WPI - Windows Policy Inspector</h3>
-            <p>portable windows app to fix windows restrictions</p>
+            <div class="app-card">
+              <div class="app-info">
+                <h3>WPI - Windows Policy Inspector</h3>
+                <p>Portable Windows app to fix Windows restrictions.</p>
+              </div>
+              <a class="project-action" href="https://github.com/tech-salman/WPI/releases/download/WPI/Windows-Policy-Inspector.exe" rel="noopener noreferrer">Download</a>
+            </div>
           </div>
-          <a href="https://github.com/tech-salman/WPI/releases/download/WPI/Windows-Policy-Inspector.exe" rel="noopener noreferrer">
-            <button type="button">Download</button>
-          </a>
-        </div>
+        </section>
 
-        <!-- clinic platform drusman.eu.cc -->
-        <div class="app-card">
-          <div class="app-info">
-            <h3>Clinic Platform</h3>
-            <p>Doctors Booking, Blogs, Pharmacy Shop, testing Tools</p>
+        <section class="project-column" aria-labelledby="visit-projects-heading">
+          <h2 id="visit-projects-heading">Visit Project Sites</h2>
+          <div class="app-list">
+            <div class="app-card">
+              <div class="app-info">
+                <h3>Clinic Platform</h3>
+                <p>Doctor bookings, blogs, pharmacy shop, and testing tools.</p>
+              </div>
+              <a class="project-action" href="https://drusman.eu.cc/" target="_blank" rel="noopener noreferrer">Visit</a>
+            </div>
           </div>
-          <a href="https://drusman.eu.cc/" rel="noopener noreferrer">
-            <button type="button">Visit</button>
-          </a>
-        </div>
-        
+        </section>
       </div>
 
     </div>
